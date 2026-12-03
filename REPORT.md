@@ -19,6 +19,7 @@ Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summar
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | baseline | 0 | 0.574 | 0.806 | 0.775 | 0.790 | 0.865 | 0.229 | 0.629 |
 | round0 | 20 | 0.651 | 0.863 | 0.804 | 0.832 | 0.913 | 0.419 | 0.621 |
+| round1 | 35 | 0.693 | 0.821 | 0.853 | 0.837 | 0.942 | 0.440 | 0.698 |
 
 ## 3. Từng vòng active learning
 
@@ -26,7 +27,7 @@ Dùng số ảnh trong `selections/roundN.txt` làm mẫu số. Lấy số box t
 
 | Vòng | Số ảnh đã duyệt / số ảnh được chọn | Số box giữ / chỉnh / đổi lớp / thêm / xóa | ID ảnh bất định tiêu biểu và vì sao model phân vân |
 |---|---:|---|---|
-| round1 | … | … | … |
+| round1 | 15/15 | 60 / 7 / 0 / 9 / 13 | `d19_085.jpg` (độ bất định 0,8001). Các xe ở xa và chồng hình quanh giao lộ có thể làm model tách hoặc đặt box chưa sát. Sau khi rà, ảnh này có 3 box thêm và 3 box xóa, trong đó có một box `pedestrian` được bổ sung ở vỉa hè phải. |
 | round2 | … | … | … |
 
 Nếu đã hoàn thành vòng 3, thêm một dòng vào bảng.
