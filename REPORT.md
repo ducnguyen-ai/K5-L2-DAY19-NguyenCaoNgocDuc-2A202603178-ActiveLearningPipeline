@@ -4,9 +4,9 @@ Giữ các đề mục và điền nội dung vào từng chỗ trống. Nếu c
 
 ## 1. Dữ liệu
 
-- **Weight khởi tạo** …
-- **Số ảnh test và số box theo từng lớp** (`car`, `truck`, `pedestrian`) …
-- **Cách tôi chọn 20 ảnh vòng 0 và lý do** …
+- **Weight khởi tạo** `yolo26n.pt` (COCO).
+- **Số ảnh test và số box theo từng lớp** 30 ảnh, gồm 86 `car`, 5 `truck` và 11 `pedestrian`.
+- **Cách tôi chọn 20 ảnh vòng 0 và lý do** Dùng `al.py init --seed 42` để lấy 20 ảnh từ nhiều đoạn ghi và giữ nguyên danh sách gợi ý. Cách lấy mẫu này giúp vòng đầu bao phủ nhiều đoạn ghi, đồng thời giữ khoảng cách ít nhất ba giây giữa các ảnh được chọn từ cùng một đoạn.
 - **Quy ước tôi tự thêm khi gán nhãn** (kèm ID ảnh nếu có) …
 
 ## 2. Kết quả từng phase
@@ -15,7 +15,10 @@ Dán bảng từ `results/summary.md` sau khi chạy `python3 tools/al.py summar
 
 **AP50** đo chất lượng phát hiện của từng lớp ở ngưỡng [IoU](docs/GUIDELINE.md#2-cách-vẽ-box) 0,50. **mAP50** là trung bình AP50 của các lớp có nhãn trong bộ test. Dấu `–` nghĩa là chỉ số chưa xác định, chẳng hạn AP50 của một lớp không có nhãn test.
 
-…
+| Model | Ảnh train | mAP50 | Precision | Recall | F1 | AP50 car | AP50 truck | AP50 pedestrian |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 0.574 | 0.806 | 0.775 | 0.790 | 0.865 | 0.229 | 0.629 |
+| round0 | 20 | 0.651 | 0.863 | 0.804 | 0.832 | 0.913 | 0.419 | 0.621 |
 
 ## 3. Từng vòng active learning
 
